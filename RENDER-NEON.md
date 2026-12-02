@@ -554,6 +554,27 @@ No passwords or database connection strings belong in this document.
   sale, payment or stock write was submitted for deployment verification.
 - Fresh shop URL: `https://tingkum-shop-trial.onrender.com/?v=9eebae1`.
 
+## POS voice matching independent of spoken units (2026-12-02)
+
+- Frontend `fc0e05e6f933fcc44511eca5e9fcbf61ce00eb27` reached
+  **Deploy succeeded | Live** in `dep-dc7tjuu7bikc73evm38g`, triggered at
+  15:42 Bangkok and completed in 42.8 seconds. Backend and worker were unchanged.
+- Product lookup now matches names regardless of the spoken unit. For example,
+  "น้ำเปล่าเซเว่น 1.5 ลิตร 2 ขวด" can match "น้ำเปล่า เซเว่น 1.5 ลิตร" even
+  if its configured unit is "ชิ้น". Review shows the inventory unit and count
+  before adding. The count remains 2 in that selected inventory unit; there is
+  no automatic pack conversion. Same-name products with different units require
+  explicit selection. The server still validates the selected inventory unit.
+- Build/lint, parser tests and mocked browser checks passed, including the exact
+  water phrase, decimal sizes, different units, ambiguous products, stock limits,
+  inventory-unit submission and AI-failure fallback. Real local AI omitted the
+  1.5-liter size for this phrase and was rejected by its existing validator; the
+  fallback parser preserves the full size and was verified in browser tests.
+- A fresh live shop load used `/assets/index-55uxLjwc.js`. Public asset checks
+  confirmed the new inventory-unit review and name-only missing-product message.
+  No live authenticated draft, cart or sale was submitted for verification.
+- Fresh URL: `https://tingkum-shop-trial.onrender.com/?v=fc0e05e`.
+
 ## Free-plan behavior
 
 The Render API can sleep after 15 minutes without traffic. The first request after
