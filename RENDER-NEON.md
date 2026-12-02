@@ -522,6 +522,38 @@ No passwords or database connection strings belong in this document.
   without recording a payment; the electricity page is blank and ready to use.
   Browser error logs were empty. Fresh URL: `https://tingkum-shop-trial.onrender.com/?v=e15d564`.
 
+## Retail voice orders and queued payment refactors (2026-12-02)
+
+- The owner authorized deployment of the new normal-POS voice feature. This
+  release also includes the previously local backend `41cc732` and frontend
+  `b48d0f8` transfer/electricity refactors. Both were disclosed before publication;
+  local electricity integration, transfer dashboard integration, frontend amount
+  rules and analytics tests passed again before pushing.
+- Backend `48156679902a9ab1728561ac6e0e44d9e58e575f` reached **Deploy succeeded**
+  in Render deployment `dep-dc7senuk1f9s73b4kug0` at approximately 14:23 Bangkok.
+  Frontend `9eebae1b88e9907200fdb73f53b2ec3d640c1c21` reached
+  **Deploy succeeded | Live** in `dep-dc7sf2mk1f9s73b4ls40` around 14:25.
+- Normal POS accepts product/count/unit phrases such as "ถ่านดำ 2 ถุง" and
+  "ถ่านดำสองถุง", including multiple lines separated by "แล้วก็". It presents
+  inventory matches for explicit review and adds them to the existing bill only
+  after **เพิ่มลงบิล**. Similar product names require a selection. SQL supplies
+  prices and validates exact units and aggregate cart stock in one transaction.
+- The shared outbound AI worker now advertises gas and POS capabilities and uses
+  the retail extraction schema for `/api/pos/voice/parse`. The existing PC worker
+  was gracefully stopped and restarted from the updated script; local status
+  confirmed model readiness and connection. No credentials were changed.
+- Before deployment, build/lint, voice parser/relay tests, mocked POS and gas
+  browser regressions, isolated local cart integration, real local inference and
+  real signed-worker round trips passed. Phone/iPad layouts were checked at
+  390/768/1024 pixels. Physical microphone recognition on the shop iPad remains
+  unverified.
+- After deployment, API `/health` returned HTTP 200 with `ok: true`. A fresh shop
+  reload loaded `/assets/index-Ck2cQhB1.js`; that public asset returned 200 and
+  contained the POS voice endpoint, reviewed-cart endpoint and new Thai controls.
+  The live browser was at the login screen; no authenticated live draft, cart,
+  sale, payment or stock write was submitted for deployment verification.
+- Fresh shop URL: `https://tingkum-shop-trial.onrender.com/?v=9eebae1`.
+
 ## Free-plan behavior
 
 The Render API can sleep after 15 minutes without traffic. The first request after

@@ -5,9 +5,11 @@ types use the same module and retain their existing HTTP endpoints, request and
 response shapes, integer-satang money values and user interface. Other features
 still use their existing structure and can be moved incrementally.
 
-This extraction is committed locally for the incremental architecture migration.
-Deployment is deferred until the remaining features have been migrated, per the
-owner's request. The live shop continues to use its previous release.
+This extraction was initially committed locally for the incremental architecture
+migration, with deployment deferred at the owner's request. On December 2, 2026,
+the owner authorized deployment of retail voice orders; the queued transfer and
+electricity refactors were retested and deployed in the same release. See
+`RENDER-NEON.md` for the deployed commits and verification.
 
 ## Backend
 
