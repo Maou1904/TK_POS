@@ -115,6 +115,13 @@ functions instead of defining the same request twice.
 
 ## Maintenance and verification
 
+The December 12 idle-cost changes add an authenticated, in-process SSE
+invalidation hub in `modules/sync` and shared visibility/activity-aware refresh
+in `src/shared/shopPolling.ts`. Routine `/health` probes no longer query the
+database. Session reads retain row locks inside financial transactions while
+avoiding timestamp-only writes. See [NEON-COSTS.md](NEON-COSTS.md) for behavior,
+fallbacks and local verification; these changes are not deployed.
+
 Place a change in the owning feature and layer. Keep domain rules independent
 of React, HTTP and database I/O. Put persistence in repositories and transport in
 API clients/controllers. For financial workflows verify successful writes,
